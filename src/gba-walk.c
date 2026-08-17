@@ -55,6 +55,7 @@ int main(int argc, char** argv) {
     mCoreInitConfig(core, NULL);
     core->init(core);
     if (!mCoreLoadFile(core, rom_path)) { fprintf(stderr, "failed to load ROM\n"); return 1; }
+    mCoreAutoloadSave(core);
 
     unsigned width, height;
     core->desiredVideoDimensions(core, &width, &height);
